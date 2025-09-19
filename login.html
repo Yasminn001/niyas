@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Faculdade Niyas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+   <link rel="stylesheet" href="style5.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="img/logo3.png" alt="Faculdade Niyas">
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cursos.html" class="nav-link">Cursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sobre.html" class="nav-link">Quem Somos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cadastro.html" class="nav-link">Cadastre-se</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="login.html" class="nav-link active">Login</a>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="login-hero">
+        <div class="container">
+            <div class="login-hero-content">
+                <h1>Bem-vindo de Volta</h1>
+                <p>Acesse sua conta e continue sua jornada na medicina veterinária</p>
+            </div>
+        </div>
+    </section>
+
+    <main class="login-section">
+        <div class="container">
+            <div class="form-container">
+                <h2 class="form-title">Login</h2>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> E-mail</label>
+                        <div class="form-input">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" required placeholder="seu.email@exemplo.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha"><i class="fas fa-lock"></i> Senha</label>
+                        <div class="form-input">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="senha" name="senha" required placeholder="Sua senha">
+                            <span class="password-toggle" id="password-toggle">
+                                <i class="fas fa-eye"></i>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Esqueci minha senha</a>
+                    </div>
+                    
+                    <button type="submit" class="form-button"><span>Entrar</span></button>
+                    
+                    <div class="divider">
+                        <span>Ou continue com</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button type="button" class="social-btn facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button type="button" class="social-btn apple">
+                            <i class="fab fa-apple"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="form-footer">
+                    <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se aqui</a></p>
+                </div>
+                
+                <a href="#" class="admin-link" id="admin-login">Acesso administrativo</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Faculdade Niyas</h3>
+                    <p>Formando os melhores profissionais em medicina veterinária do país.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-envelope"></i> Email: contato@niyas.edu.br</p>
+                    <p><i class="fas fa-phone"></i> Telefone: (11) 3456-7890</p>
+                    <p><i class="fas fa-whatsapp"></i> WhatsApp: (11) 98765-4321</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Endereço</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Rua dos Animais, 123 - Jardim Paulista</p>
+                    <p>São Paulo - SP</p>
+                    <p>CEP: 01234-567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Faculdade Niyas - Criada por Yasmin Ribeiro</p>
+            </div>
+        </div>
+    </footer>
+
+ <script>
+    // Menu responsivo
+    const hamburger = document.querySelector(".hamburger");
+    const navMenu = document.querySelector(".nav-menu");
+
+    hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+    }));
+
+    // Toggle de visibilidade da senha
+    const passwordToggle = document.getElementById('password-toggle');
+    const passwordInput = document.getElementById('senha');
+
+    passwordToggle.addEventListener('click', () => {
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            passwordToggle.innerHTML = '<i class="fas fa-eye-slash"></i>';
+        } else {
+            passwordInput.type = 'password';
+            passwordToggle.innerHTML = '<i class="fas fa-eye"></i>';
+        }
+    });
+
+    // Login de usuário
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('email').value;
+        const senha = document.getElementById('senha').value;
+        const remember = document.getElementById('remember').checked;
+        
+        try {
+            // Carregar alunos cadastrados
+            const alunos = JSON.parse(localStorage.getItem('alunos') || '[]');
+            
+            // Verificar se é um aluno cadastrado
+            const aluno = alunos.find(a => a.email === email && a.senha === senha);
+            
+            if (aluno) {
+                if (remember) {
+                    localStorage.setItem('rememberEmail', email);
+                } else {
+                    localStorage.removeItem('rememberEmail');
+                }
+                
+                sessionStorage.setItem('usuarioLogado', 'true');
+                sessionStorage.setItem('usuarioEmail', email);
+                sessionStorage.setItem('usuarioNome', aluno.nome);
+                
+                alert('Login realizado com sucesso!');
+                window.location.href = 'index.html';
+            } else {
+                alert('E-mail ou senha incorretos!');
+            }
+        } catch (error) {
+            console.error('Erro no login:', error);
+            alert('Erro ao fazer login. Por favor, tente novamente.');
+        }
+    });
+
+    // Login administrativo
+    document.getElementById('admin-login').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const adminEmail = prompt('E-mail administrativo:', 'admin@niyas.edu.br');
+        if (adminEmail === null) return;
+        
+        const adminSenha = prompt('Senha administrativa:', 'admin123');
+        if (adminSenha === null) return;
+        
+        if (adminEmail === 'admin@niyas.edu.br' && adminSenha === 'admin123') {
+            sessionStorage.setItem('adminLogado', 'true');
+            sessionStorage.setItem('adminEmail', adminEmail);
+            
+            alert('Login administrativo realizado com sucesso!');
+            window.location.href = 'admin.html';
+        } else {
+            alert('Credenciais administrativas incorretas!\n\nUse:\nE-mail: admin@niyas.edu.br\nSenha: admin123');
+        }
+    });
+
+    // Lembrar e-mail se existir
+    window.addEventListener('DOMContentLoaded', () => {
+        const rememberedEmail = localStorage.getItem('rememberEmail');
+        if (rememberedEmail) {
+            document.getElementById('email').value = rememberedEmail;
+            document.getElementById('remember').checked = true;
+        }
+    });
+</script>
+</body>
+</html>

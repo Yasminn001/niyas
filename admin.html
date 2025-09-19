@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Faculdade Niyas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #046346;
+            --secondary: #1a8d61;
+            --accent: #f78946;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --text: #444444;
+            --danger: #b31f0e;
+            --warning: #f39c12;
+            --info: #db3434;
+            --success: #03a848;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: #f2f8e4;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-logo img {
+            height: 80px;
+            width: auto;
+            transition: transform 0.3s;
+        }
+
+        .nav-logo img:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+        }
+        
+        .nav-item {
+            margin-left: 0;
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .user-info {
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .user-info i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+        
+        .logout-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 145, 77, 0.3);
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* Container */
+        .admin-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .admin-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .admin-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Tabela */
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            border: 2px solid #e1e1e1;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(4, 99, 70, 0.15);
+        }
+        
+        .search-box input {
+            border: none;
+            background: transparent;
+            padding: 0.5rem;
+            outline: none;
+            width: 250px;
+            font-size: 1rem;
+        }
+        
+        .search-box i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+        
+        th, td {
+            padding: 1.2rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background-color: #f9ffeb;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn-view {
+            background-color: var(--info);
+            color: white;
+        }
+        
+        .btn-edit {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-delete {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f9ffeb;
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--dark);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--accent);
+        }
+        
+        .modal-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(4, 99, 70, 0.15);
+            background-color: white;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        
+        /* Confirmação de exclusão */
+        .confirm-modal {
+            text-align: center;
+        }
+        
+        .confirm-icon {
+            font-size: 3.5rem;
+            color: var(--danger);
+            margin-bottom: 1rem;
+        }
+        
+        .confirm-message {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-section i {
+            margin-right: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Responsividade */
+        @media screen and (max-width: 900px) {
+            .nav-logo img {
+                height: 70px;
+            }
+            
+            .admin-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 83px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.4s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 2rem 0;
+                gap: 1.5rem;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 0.5rem 0;
+            }
+            
+            .nav-logo img {
+                height: 60px;
+            }
+            
+            .admin-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .search-box input {
+                width: 100%;
+            }
+
+            .user-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+
+            .logout-btn {
+                margin-left: 0;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .admin-title {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 0.5rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .stat-card {
+                padding: 1.2rem;
+            }
+            
+            .stat-number {
+                font-size: 2.2rem;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="img/logo2.png" alt="Faculdade Niyas">
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cursos.html" class="nav-link">Cursos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sobre.html" class="nav-link">Quem Somos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="cadastro.html" class="nav-link">Cadastre-se</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="login.html" class="nav-link">Login</a>
+                    </li>
+                </ul>
+                <div class="user-info">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="userInfo">Administrador</span>
+                    <button class="logout-btn" onclick="fazerLogout()">Sair</button>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <center>
+        <div class="admin-header">
+            <h1 class="admin-title">Painel de Administração</h1>
+        </div>
+        </center>
+        
+          
+        
+        <div class="table-container">
+            <div class="table-header">
+                <h2 class="table-title">Alunos Cadastrados</h2>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar aluno...">
+                </div>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Idade</th>
+                        <th>CPF</th>
+                        <th>Telefone</th>
+                        <th>Curso</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="alunosBody">
+                    <tr>
+                        <td colspan="6" style="text-align: center;" id="emptyMessage">
+                            Nenhum aluno cadastrado ainda.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal de Visualização/Edição -->
+    <div id="alunoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">Visualizar Aluno</h2>
+                <button class="close-btn" onclick="fecharModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="alunoForm">
+                    <input type="hidden" id="alunoId">
+                    <div class="form-group">
+                        <label for="modalNome">Nome completo</label>
+                        <input type="text" id="modalNome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalDataNascimento">Data de nascimento</label>
+                        <input type="date" id="modalDataNascimento" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalCpf">CPF</label>
+                        <input type="text" id="modalCpf" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalEmail">E-mail</label>
+                        <input type="email" id="modalEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalTelefone">Telefone</label>
+                        <input type="tel" id="modalTelefone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalEndereco">Endereço</label>
+                        <input type="text" id="modalEndereco" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalCurso">Curso</label>
+                        <select id="modalCurso" required>
+                            <option value="">Selecione um curso</option>
+                            <option value="Medicina Veterinária">Medicina Veterinária</option>
+                            <option value="Especialização em Cirurgia">Especialização em Cirurgia</option>
+                            <option value="Especialização em Animais Silvestres">Especialização em Animais Silvestres</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalInformacoes">Informações adicionais</label>
+                        <textarea id="modalInformacoes"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" onclick="fecharModal()">Cancelar</button>
+                <button class="btn btn-edit" onclick="salvarEdicao()">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirmar Exclusão</h2>
+                <button class="close-btn" onclick="fecharConfirmModal()">&times;</button>
+            </div>
+            <div class="modal-body confirm-modal">
+                <div class="confirm-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p class="confirm-message">Tem certeza que deseja excluir o aluno <span id="alunoNameToDelete" style="font-weight: bold;">NOME</span>? Esta ação não pode ser desfeita.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-view" onclick="fecharConfirmModal()">Cancelar</button>
+                <button class="btn btn-delete" onclick="confirmarExclusao()">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Faculdade Niyas</h3>
+                <p>Formando os melhores profissionais em medicina veterinária do país.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <p><i class="fas fa-envelope"></i> Email: contato@niyas.edu.br</p>
+                <p><i class="fas fa-phone"></i> Telefone: (11) 3456-7890</p>
+                <p><i class="fas fa-whatsapp"></i> WhatsApp: (11) 98765-4321</p>
+            </div>
+            <div class="footer-section">
+                <h3>Endereço</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Rua dos Animais, 123 - Jardim Paulista</p>
+                <p>São Paulo - SP</p>
+                <p>CEP: 01234-567</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Faculdade Niyas - Criada por Yasmin Ribeiro</p>
+        </div>
+    </footer>
+
+    <script>
+    // ===== SISTEMA DE AUTENTICAÇÃO =====
+    function verificarLogin() {
+        const adminLogado = sessionStorage.getItem('adminLogado');
+        console.log('Status do login:', adminLogado);
+        
+        if (!adminLogado || adminLogado !== 'true') {
+            console.log('Acesso não autorizado. Redirecionando para login...');
+            alert('Acesso não autorizado. Faça login administrativo primeiro.');
+            window.location.href = 'login.html';
+            return false;
+        }
+        return true;
+    }
+
+    // ===== SISTEMA DE DADOS =====
+    let alunos = [];
+    let alunoParaExcluir = null;
+
+    // Inicialização
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Página admin carregando...');
+        
+        // Primeiro verifica o login
+        if (verificarLogin()) {
+            console.log('Administrador autenticado. Carregando dados...');
+            carregarAlunos();
+            configurarEventos();
+            atualizarUsuarioLogado();
+        }
+    });
+
+    // Carregar alunos do localStorage
+    function carregarAlunos() {
+        try {
+            const dados = localStorage.getItem('alunos');
+            alunos = dados ? JSON.parse(dados) : [];
+            console.log('Alunos carregados:', alunos);
+            
+            renderizarTabela();
+            atualizarEstatisticas();
+            
+        } catch (error) {
+            console.error('Erro ao carregar alunos:', error);
+            alunos = [];
+        }
+    }
+
+    // Salvar no localStorage
+    function salvarNoLocalStorage() {
+        localStorage.setItem('alunos', JSON.stringify(alunos));
+    }
+
+    // Mostrar usuário logado
+    function atualizarUsuarioLogado() {
+        const emailAdmin = sessionStorage.getItem('adminEmail');
+        const userInfo = document.getElementById('userInfo');
+        
+        if (userInfo && emailAdmin) {
+            userInfo.textContent = `Admin: ${emailAdmin}`;
+        }
+    }
+
+    // Função de logout
+    function fazerLogout() {
+        sessionStorage.removeItem('adminLogado');
+        sessionStorage.removeItem('adminEmail');
+        window.location.href = 'login.html';
+    }
+
+    // Renderizar tabela
+    function renderizarTabela() {
+        const tbody = document.getElementById('alunosBody');
+        const emptyMessage = document.getElementById('emptyMessage');
+        
+        if (!tbody) return;
+        
+        tbody.innerHTML = '';
+        
+        if (alunos.length === 0) {
+            if (emptyMessage) emptyMessage.classList.remove('hidden');
+            return;
+        }
+        
+        if (emptyMessage) emptyMessage.classList.add('hidden');
+        
+        alunos.forEach((aluno, index) => {
+            const idade = calcularIdade(aluno.dataNascimento);
+            const row = `
+                <tr>
+                    <td>${aluno.nome || 'N/A'}</td>
+                    <td>${idade} anos</td>
+                    <td>${aluno.cpf || 'N/A'}</td>
+                    <td>${aluno.telefone || 'N/A'}</td>
+                    <td>${aluno.curso || 'N/A'}</td>
+                    <td class="actions">
+                        <button class="btn btn-view" onclick="visualizarAluno(${index})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-edit" onclick="editarAluno(${index})"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-delete" onclick="solicitarExclusao(${index})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+    }
+
+    // Configurar eventos
+    function configurarEventos() {
+        // Busca
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', filtrarAlunos);
+        }
+        
+        // Configurar máscaras do modal
+        configurarMascarasModal();
+
+        // Menu hamburger
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+
+        if (hamburger) {
+            hamburger.addEventListener("click", () => {
+                hamburger.classList.toggle("active");
+                navMenu.classList.toggle("active");
+            });
+        }
+
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+    }
+
+    // Configurar máscaras para o modal de edição
+    function configurarMascarasModal() {
+        const modalCpf = document.getElementById('modalCpf');
+        const modalTelefone = document.getElementById('modalTelefone');
+        
+        if (modalCpf) {
+            modalCpf.addEventListener('input', function(e) {
+                e.target.value = mascaraCPF(e.target.value);
+            });
+        }
+        
+        if (modalTelefone) {
+            modalTelefone.addEventListener('input', function(e) {
+                e.target.value = mascaraTelefone(e.target.value);
+            });
+        }
+    }
+
+    // Funções de máscara
+    function mascaraCPF(cpf) {
+        cpf = cpf.replace(/\D/g, '');
+        cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+        cpf = cpf.replace(/(\d{3})(\d)/, '$1.$2');
+        cpf = cpf.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+        return cpf;
+    }
+
+    function mascaraTelefone(telefone) {
+        telefone = telefone.replace(/\D/g, '');
+        telefone = telefone.replace(/^(\d{2})(\d)/g, '($1) $2');
+        telefone = telefone.replace(/(\d)(\d{4})$/, '$1-$2');
+        return telefone;
+    }
+
+    // Editar aluno
+    function editarAluno(index) {
+        const aluno = alunos[index];
+        
+        document.getElementById('alunoId').value = index;
+        document.getElementById('modalNome').value = aluno.nome || '';
+        document.getElementById('modalDataNascimento').value = aluno.dataNascimento || '';
+        document.getElementById('modalCpf').value = aluno.cpf || '';
+        document.getElementById('modalEmail').value = aluno.email || '';
+        document.getElementById('modalTelefone').value = aluno.telefone || '';
+        document.getElementById('modalEndereco').value = aluno.endereco || '';
+        document.getElementById('modalCurso').value = aluno.curso || '';
+        document.getElementById('modalInformacoes').value = aluno.informacoesAdicionais || '';
+        
+        document.getElementById('modalTitle').textContent = 'Editar Aluno';
+        
+        // Tornar os campos editáveis
+        const inputs = document.querySelectorAll('#alunoForm input, #alunoForm select, #alunoForm textarea');
+        inputs.forEach(input => input.removeAttribute('readonly'));
+        
+        document.getElementById('alunoModal').style.display = 'flex';
+    }
+
+    // Visualizar aluno
+    function visualizarAluno(index) {
+        const aluno = alunos[index];
+        
+        document.getElementById('alunoId').value = index;
+        document.getElementById('modalNome').value = aluno.nome || '';
+        document.getElementById('modalDataNascimento').value = aluno.dataNascimento || '';
+        document.getElementById('modalCpf').value = aluno.cpf || '';
+        document.getElementById('modalEmail').value = aluno.email || '';
+        document.getElementById('modalTelefone').value = aluno.telefone || '';
+        document.getElementById('modalEndereco').value = aluno.endereco || '';
+        document.getElementById('modalCurso').value = aluno.curso || '';
+        document.getElementById('modalInformacoes').value = aluno.informacoesAdicionais || '';
+        
+        // Tornar os campos somente leitura
+        const inputs = document.querySelectorAll('#alunoForm input, #alunoForm select, #alunoForm textarea');
+        inputs.forEach(input => input.setAttribute('readonly', true));
+        
+        document.getElementById('modalTitle').textContent = 'Visualizar Aluno';
+        document.getElementById('alunoModal').style.display = 'flex';
+    }
+
+    // Salvar edição
+    function salvarEdicao() {
+        const index = document.getElementById('alunoId').value;
+        
+        if (index === '' || index === null) return;
+        
+        alunos[index] = {
+            nome: document.getElementById('modalNome').value,
+            dataNascimento: document.getElementById('modalDataNascimento').value,
+            cpf: document.getElementById('modalCpf').value,
+            email: document.getElementById('modalEmail').value,
+            telefone: document.getElementById('modalTelefone').value,
+            endereco: document.getElementById('modalEndereco').value,
+            curso: document.getElementById('modalCurso').value,
+            informacoesAdicionais: document.getElementById('modalInformacoes').value,
+            dataCadastro: alunos[index].dataCadastro,
+            senha: alunos[index].senha
+        };
+        
+        salvarNoLocalStorage();
+        carregarAlunos();
+        fecharModal();
+        
+        alert('Aluno atualizado com sucesso!');
+    }
+
+    // Exclusão
+    function solicitarExclusao(index) {
+        alunoParaExcluir = index;
+        document.getElementById('alunoNameToDelete').textContent = alunos[index].nome;
+        document.getElementById('confirmModal').style.display = 'flex';
+    }
+
+    function confirmarExclusao() {
+        if (alunoParaExcluir !== null) {
+            alunos.splice(alunoParaExcluir, 1);
+            salvarNoLocalStorage();
+            carregarAlunos();
+            fecharConfirmModal();
+        }
+    }
+
+    // Fechar modais
+    function fecharModal() {
+        const inputs = document.querySelectorAll('#alunoForm input, #alunoForm select, #alunoForm textarea');
+        inputs.forEach(input => input.removeAttribute('readonly'));
+        document.getElementById('alunoModal').style.display = 'none';
+    }
+
+    function fecharConfirmModal() {
+        document.getElementById('confirmModal').style.display = 'none';
+        alunoParaExcluir = null;
+    }
+
+    // Filtrar alunos
+    function filtrarAlunos() {
+        const termo = document.getElementById('searchInput').value.toLowerCase();
+        const linhas = document.querySelectorAll('#alunosBody tr');
+        
+        linhas.forEach(linha => {
+            const texto = linha.textContent.toLowerCase();
+            linha.style.display = texto.includes(termo) ? '' : 'none';
+        });
+    }
+
+    // Atualizar estatísticas
+    function atualizarEstatisticas() {
+        const totalElement = document.getElementById('totalAlunos');
+        const novosHojeElement = document.getElementById('novosHoje');
+        const ultimaAtividadeElement = document.getElementById('ultimaAtividade');
+        
+        if (totalElement) totalElement.textContent = alunos.length;
+        
+        if (novosHojeElement) {
+            const hoje = new Date().toDateString();
+            const novosHoje = alunos.filter(aluno => {
+                const dataCadastro = new Date(aluno.dataCadastro).toDateString();
+                return dataCadastro === hoje;
+            }).length;
+            novosHojeElement.textContent = novosHoje;
+        }
+        
+        if (ultimaAtividadeElement && alunos.length > 0) {
+            const ultimoAluno = alunos[alunos.length - 1];
+            ultimaAtividadeElement.textContent = ultimoAluno.nome.split(' ')[0];
+        }
+    }
+
+    // Calcular idade
+    function calcularIdade(data) {
+        if (!data) return 'N/A';
+        const nascimento = new Date(data);
+        const hoje = new Date();
+        let idade = hoje.getFullYear() - nascimento.getFullYear();
+        if (hoje.getMonth() < nascimento.getMonth() || 
+            (hoje.getMonth() === nascimento.getMonth() && hoje.getDate() < nascimento.getDate())) {
+            idade--;
+        }
+        return idade;
+    }
+
+    console.log('Sistema de gestão de alunos carregado');
+</script>
+</body>
+</html>
